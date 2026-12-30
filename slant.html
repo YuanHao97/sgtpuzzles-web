@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html data-lang="en" data-game="slant" data-title-en="Slant, from Simon Tatham's Portable Puzzle Collection">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ASCII" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <title>Slant, from Simon Tatham's Portable Puzzle Collection</title>
+<script src="js/i18n-data.js"></script>
+<script src="js/i18n-boot.js"></script>
 <script defer type="text/javascript" src="js/slant.js"></script>
 <style>
+/* Language switching: only show the elements of the active language. */
+html[data-lang="en"] [data-lang="zh"] { display: none; }
+html[data-lang="zh"] [data-lang="en"] { display: none; }
+#langtoggle {
+    position: fixed;
+    top: 6px;
+    right: 8px;
+    z-index: 10;
+    font: inherit;
+    font-size: 0.8em;
+    padding: 0.15em 0.5em;
+}
+
 /* Top-level form for the game menu */
 #gamemenu {
     margin-top: 0;
@@ -271,54 +286,53 @@ main {
 <hr>
 <main id="puzzle" style="display: none">
 <form id="gamemenu"><ul>
-  <li><div tabindex="0">Game<ul>
-    <li><button type="button" id="specific">Enter game ID...</button></li>
-    <li><button type="button" id="random">Enter random seed...</button></li>
-    <li><button type="button" id="save">Download save file...</button></li>
-    <li><button type="button" id="load">Upload save file...</button></li>
-    <li><button type="button" id="prefs">Preferences...</button></li>
+  <li><div tabindex="0"><span data-lang="en">Game</span><span data-lang="zh">游戏</span><ul>
+    <li><button type="button" id="specific"><span data-lang="en">Enter game ID...</span><span data-lang="zh">输入局面 ID…</span></button></li>
+    <li><button type="button" id="random"><span data-lang="en">Enter random seed...</span><span data-lang="zh">输入随机种子…</span></button></li>
+    <li><button type="button" id="save"><span data-lang="en">Download save file...</span><span data-lang="zh">下载存档文件…</span></button></li>
+    <li><button type="button" id="load"><span data-lang="en">Upload save file...</span><span data-lang="zh">上传存档文件…</span></button></li>
+    <li><button type="button" id="prefs"><span data-lang="en">Preferences...</span><span data-lang="zh">偏好设置…</span></button></li>
   </ul></div></li>
-  <li><div tabindex="0">Type<ul role="menu" id="gametype"></ul></div></li>
+  <li><div tabindex="0"><span data-lang="en">Type</span><span data-lang="zh">类型</span><ul role="menu" id="gametype"></ul></div></li>
   <li role="separator"></li>
   <li><button type="button" id="new">
-    New<span class="verbiage"> game</span>
+    <span data-lang="en">New<span class="verbiage"> game</span></span><span data-lang="zh">新游戏</span>
   </button></li>
   <li><button type="button" id="restart">
-    Restart<span class="verbiage"> game</span>
+    <span data-lang="en">Restart<span class="verbiage"> game</span></span><span data-lang="zh">重开一局</span>
   </button></li>
   <li><button type="button" id="undo">
-    Undo<span class="verbiage"> move</span>
+    <span data-lang="en">Undo<span class="verbiage"> move</span></span><span data-lang="zh">撤销一步</span>
   </button></li>
   <li><button type="button" id="redo">
-    Redo<span class="verbiage"> move</span>
+    <span data-lang="en">Redo<span class="verbiage"> move</span></span><span data-lang="zh">重做一步</span>
   </button></li>
   <li><button type="button" id="solve">
-    Solve<span class="verbiage"> game</span>
+    <span data-lang="en">Solve<span class="verbiage"> game</span></span><span data-lang="zh">求解本局</span>
   </button></li>
 </ul></form>
   <div id="resizable">
   <canvas id="puzzlecanvas" tabindex="0"></canvas>
   <div id="statusbar"></div>
   <svg id="resizehandle" aria-label="resize" width='10' height='10'>
-    <title>Drag to resize the puzzle. Right-click to restore the default size.</title>
+    <title><span data-lang="en">Drag to resize the puzzle. Right-click to restore the default size.</span><span data-lang="zh">拖动以调整谜题大小；右键恢复默认大小。</span></title>
     <path d='M8.5,1.5l-7,7m7,-4l-4,4m4,-1l-1,1'
           stroke='currentColor' stroke-linecap='round'></path>
   </svg>
   </div>
   <p>
-    Link to this puzzle:
-    <a id="permalink-desc">by game ID</a>
-    <a id="permalink-seed">by random seed</a>
+    <span data-lang="en">Link to this puzzle:</span><span data-lang="zh">链接到此谜题：</span>
+    <a id="permalink-desc"><span data-lang="en">by game ID</span><span data-lang="zh">按局面 ID</span></a>
+    <a id="permalink-seed"><span data-lang="en">by random seed</span><span data-lang="zh">按随机种子</span></a>
   </p>
 </main>
+<button type="button" id="langtoggle">中文</button>
 <div id="apology">
-<p class="apology-title">If you've been reading this message for more
-than a second or two, then <strong>this WebAssembly puzzle doesn't
-seem to be working in your web browser</strong>. Sorry!</p>
+<p class="apology-title"><span data-lang="en">If you've been reading this message for more than a second or two, then <strong>this WebAssembly puzzle doesn't seem to be working in your web browser</strong>. Sorry!</span><span data-lang="zh">如果这条消息你已经看了一两秒以上，那么说明这个 WebAssembly 谜题在你的浏览器里没能跑起来。抱歉！</span></p>
 <p>
 <details>
-<summary>More information</summary>
-<p>Most modern browsers should support WASM. I've had reports of success from:
+<summary><span data-lang="en">More information</span><span data-lang="zh">更多信息</span></summary>
+<p><span data-lang="en">Most modern browsers should support WASM. I've had reports of success from:</span><span data-lang="zh">现代浏览器大多应支持 WASM。以下浏览器有成功报告：</span></p>
 <ul>
 <li>Firefox 87.0</li>
 <li>Chrome 89.0.4389.114</li>
@@ -326,35 +340,18 @@ seem to be working in your web browser</strong>. Sorry!</p>
 <li>Edge 89.0.774.68</li>
 <li>Opera 75.0.3969.149</li>
 </ul></p>
-<p>If this puzzle isn't working in one of those browsers (or a later
-version), check to see whether you have any local configuration that
-might have turned off WebAssembly completely, or some kind of blocking
-software that might have prevented the WASM code from being downloaded
-in the first place.</p>
-<p>(For example, in Firefox, it's possible to turn off WASM completely
-by setting <code>javascript.options.wasm</code> to <code>false</code>
-in the <code>about:config</code> interface. If you've done that, or
-something analogous in another browser, this puzzle won't run.)</p>
-<p>In other browsers, the problem might be that WebAssembly isn't
-supported at all (for example, Internet Explorer 11), or that a
-browser update is needed.</p>
-<p>If you think that your browser <em>should</em> support WebAssembly,
-but this puzzle still isn't running, then please report the problem,
-including <strong>as much diagnostic information as you can
-find</strong>.</p>
-<p>In particular, try opening your browser's Javascript error console
-and then reloading this page, and tell me if it reports any error
-messages.</p>
-<p>Also, if your browser has a network diagnostic tab, try the same
-experiment, to make sure it is successfully loading both of the
-auxiliary files <code>slant.js</code> and
-<code>slant.wasm</code>.</p>
+<p><span data-lang="en">If this puzzle isn't working in one of those browsers (or a later version), check to see whether you have any local configuration that might have turned off WebAssembly completely, or some kind of blocking software that might have prevented the WASM code from being downloaded in the first place.</span><span data-lang="zh">如果谜题在上述浏览器（或更新版本）里也没跑起来，检查一下你的本地配置是否完全关掉了 WebAssembly，或有某种拦截软件阻止 WASM 代码被下载。</span></p>
+<p><span data-lang="en">(For example, in Firefox, it's possible to turn off WASM completely by setting <code>javascript.options.wasm</code> to <code>false</code> in the <code>about:config</code> interface. If you've done that, or something analogous in another browser, this puzzle won't run.)</span><span data-lang="zh">（例如在 Firefox 里，可以在 <code>about:config</code> 中把 <code>javascript.options.wasm</code> 设为 <code>false</code>，完全关掉 WASM；如果你这么做了，或在别的浏览器里有类似设置，这个谜题就跑不起来。）</span></p>
+<p><span data-lang="en">In other browsers, the problem might be that WebAssembly isn't supported at all (for example, Internet Explorer 11), or that a browser update is needed.</span><span data-lang="zh">在其他浏览器里，问题可能是根本不支持 WebAssembly（比如 Internet Explorer 11），或者需要更新浏览器。</span></p>
+<p><span data-lang="en">If you think that your browser <em>should</em> support WebAssembly, but this puzzle still isn't running, then please report the problem, including <strong>as much diagnostic information as you can find</strong>.</span><span data-lang="zh">如果你的浏览器<em>理应</em>支持 WebAssembly 却仍跑不起来，请报告问题，并附上<strong>尽量多的诊断信息</strong>。</span></p>
+<p><span data-lang="en">In particular, try opening your browser's Javascript error console and then reloading this page, and tell me if it reports any error messages.</span><span data-lang="zh">特别是：打开浏览器的 JavaScript 错误控制台，再刷新本页，看看有没有报错信息。</span></p>
+<p><span data-lang="en">Also, if your browser has a network diagnostic tab, try the same experiment, to make sure it is successfully loading both of the auxiliary files <code>slant.js</code> and <code>slant.wasm</code>.</span><span data-lang="zh">另外，如果浏览器有网络诊断标签页，做同样的实验，确认它成功加载了 <code>slant.js</code> 和 <code>slant.wasm</code> 两个文件。</span></p>
 </details>
 </p>
 </div>
 <hr>
 
-<p>
+<div data-lang="en"><p>
 Fill in a diagonal line in every grid square so that there are no
 loops in the grid, and so that every numbered point has that many
 lines meeting at it.
@@ -362,20 +359,36 @@ lines meeting at it.
 Left-click in a square to mark it with a <code>\</code>; right-click
 to mark it with a <code>/</code>. Keep clicking in a square to
 cycle it between <code>\</code>, <code>/</code> and empty.
+</div>
+<div data-lang="zh"><p>
+在每格中填一条斜线，使网格中没有环，且每个数字点恰好有该数目的线
+相交。
+<p>
+左键点一格标 <code>\</code>；右键标 <code>/</code>。反复点击在
+<code>\</code>、<code>/</code>、空之间循环。</div>
 
 
 <p align="center">
-<a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/slant.html#slant">Full instructions</a>
+<a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/slant.html#slant"><span data-lang="en">Full instructions</span><span data-lang="zh">完整说明</span></a>
 |
-<a href="./">Back to main puzzles page</a>
+<a href="./"><span data-lang="en">Back to main puzzles page</span><span data-lang="zh">回到主谜题页</span></a>
 
 
 <p align="center">
+<span data-lang="en">
 <a href="./">All puzzles</a>
 |
 <a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/">Simon Tatham's Portable Puzzle Collection</a>
 |
 <a href="https://github.com/YuanHao97/sgtpuzzles-web">Web port on GitHub</a>
+</span>
+<span data-lang="zh">
+<a href="./">所有谜题</a>
+|
+<a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/">Simon Tatham 的移动谜题集</a>
+|
+<a href="https://github.com/YuanHao97/sgtpuzzles-web">GitHub 上的网页移植</a>
+</span>
 </p>
 
 </body>

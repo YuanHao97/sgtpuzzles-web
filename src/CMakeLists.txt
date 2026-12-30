@@ -7,9 +7,9 @@ include(cmake/setup.cmake)
 
 # removed ps.c for Android
 add_library(core_obj OBJECT
-  combi.c divvy.c draw-poly.c drawing.c dsf.c findloop.c grid.c latin.c
-  laydomino.c loopgen.c malloc.c matching.c midend.c misc.c penrose.c
-  penrose-legacy.c random.c sort.c tdq.c tree234.c version.c
+  combi.c divvy.c draw-poly.c drawing.c dsf.c findloop.c grid.c i18n.c
+  i18n_zh.c latin.c laydomino.c loopgen.c malloc.c matching.c midend.c misc.c
+  penrose.c penrose-legacy.c random.c sort.c tdq.c tree234.c version.c
   ${platform_common_sources})
 add_library(core STATIC $<TARGET_OBJECTS:core_obj>)
 add_library(common STATIC $<TARGET_OBJECTS:core_obj> hat.c spectre.c)

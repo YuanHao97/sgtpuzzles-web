@@ -321,6 +321,13 @@ function set_capture(element, event) {
 }
 
 // Init function called early in main().
+/* Translated-string lookup: i18n-boot.js provides window.sgtT when the
+ * i18n data scripts are present; otherwise fall back to the English
+ * default baked in at each call site. */
+function T(key, fallback) {
+    return (window.sgtT ? window.sgtT(key, fallback) : fallback);
+}
+
 function initPuzzle() {
     // Construct the off-screen canvas used for double buffering.
     onscreen_canvas = document.getElementById("puzzlecanvas");
@@ -565,16 +572,18 @@ function initPuzzle() {
             var savefile_ptr = get_save_file();
             var savefile_text = UTF8ToString(savefile_ptr);
             free_save_file(savefile_ptr);
-            dialog_init("Download saved-game file");
+            dialog_init(T("dlg.save.title", "Download saved-game file"));
             dlg_form.appendChild(document.createTextNode(
-                "Click to download the "));
+                T("dlg.save.pre", "Click to download the ")));
             var a = document.createElement("a");
             a.download = "puzzle.sav";
             a.href = "data:application/octet-stream," +
                 encodeURIComponent(savefile_text);
-            a.appendChild(document.createTextNode("saved-game file"));
+            a.appendChild(document.createTextNode(
+                T("dlg.save.file", "saved-game file")));
             dlg_form.appendChild(a);
-            dlg_form.appendChild(document.createTextNode("."));
+            dlg_form.appendChild(document.createTextNode(
+                T("dlg.save.post", ".")));
             dlg_form.appendChild(document.createElement("br"));
             dialog_launch(function(event) {
                 dialog_cleanup();
@@ -605,7 +614,8 @@ function initPuzzle() {
                         savefile_read_callback = null;
                     });
                     reader.addEventListener("error", function() {
-                        alert("An error occured while loading the file");
+                        alert(T("dlg.load.error",
+                                "An error occured while loading the file"));
                     });
                     reader.readAsArrayBuffer(file);
                 }
@@ -934,6 +944,16 @@ function post_init() {
         mql.addListener(update_pixel_ratio);
         rescale_puzzle();
     }
+
+    /* Tell the C side which language is active, and keep it in sync
+     * when the user toggles the language switch. */
+    function push_lang() {
+        if (Module._i18n_set_lang)
+            Module._i18n_set_lang(
+                (window.sgtLang && window.sgtLang() === 'zh') ? 1 : 0);
+    }
+    push_lang();
+    document.addEventListener('sgt-lang', push_lang);
 
     update_pixel_ratio();
     // If we get here with everything having gone smoothly, i.e.

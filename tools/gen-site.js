@@ -9,6 +9,11 @@
  *      display name, description and objective parsed out of the
  *      CMakeLists.txt files
  *
+ * Bilingual support: src/html/i18n.json becomes js/i18n-data.js, the
+ * boot script js/i18n-boot.js is copied alongside, and the Chinese
+ * instruction text in src/html/zh-instructions.txt is handed to
+ * jspage.pl via --zhtxt.
+ *
  * Run it from anywhere; it works relative to its own location.
  */
 
@@ -22,6 +27,9 @@ const jsDir = path.join(root, 'js');
 const gamesDir = path.join(root, 'src', 'html', 'games');
 const jspage = path.join(root, 'src', 'html', 'jspage.pl');
 const footer = path.join(root, 'src', 'html', 'footer.html');
+const zhtxtFile = path.join(root, 'src', 'html', 'zh-instructions.txt');
+const i18nJson = path.join(root, 'src', 'html', 'i18n.json');
+const i18nBoot = path.join(root, 'src', 'html', 'i18n-boot.js');
 
 const DOCBASE = 'https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/';
 
@@ -121,9 +129,17 @@ execFileSync('perl', [
     '--jspath=js/',
     '--backlink=./',
     `--docbase=${DOCBASE}`,
+    `--zhtxt=${zhtxtFile}`,
     footer,
     ...gameFiles,
 ], { cwd: root, stdio: 'inherit' });
+
+/* The i18n data (window.SGT_I18N) and the boot script that applies the
+ * stored language before first paint. */
+fs.copyFileSync(i18nBoot, path.join(jsDir, 'i18n-boot.js'));
+fs.writeFileSync(path.join(jsDir, 'i18n-data.js'),
+                 'window.SGT_I18N = ' +
+                 fs.readFileSync(i18nJson, 'utf8') + ';\n');
 
 /* ------------------------------------------------------------------ */
 /* 5. Write the index.html launcher page.                              */
@@ -142,24 +158,36 @@ for (const f of gameFiles) {
     else if (!gamelist.includes(name)) unfinished.add(name);
 }
 
+const i18n = JSON.parse(fs.readFileSync(i18nJson, 'utf8'));
+const zhGames = i18n.zh.games || {};
+
 const cards = gamelist.map(name => {
     const d = meta[name];
+    const zh = zhGames[name] || [];
     const badge = unfinished.has(name)
-        ? ' <span class="badge">unfinished</span>' : '';
-    const hay = esc(`${name} ${d.DISPLAYNAME} ${d.DESCRIPTION || ''} ${d.OBJECTIVE || ''}`).toLowerCase();
+        ? ' <span class="badge"><span data-lang="en">unfinished</span><span data-lang="zh">未完成</span></span>'
+        : '';
+    const hay = esc(`${name} ${d.DISPLAYNAME} ${zh[0] || ''} ` +
+                    `${d.DESCRIPTION || ''} ${zh[1] || ''} ` +
+                    `${d.OBJECTIVE || ''} ${zh[2] || ''}`).toLowerCase();
     return `<a class="card" href="${name}.html" data-search="${hay}">` +
-        `<h2>${esc(d.DISPLAYNAME)}${badge}</h2>` +
-        (d.DESCRIPTION ? `<p class="desc">${esc(d.DESCRIPTION)}</p>` : '') +
-        (d.OBJECTIVE ? `<p class="obj">${esc(d.OBJECTIVE)}</p>` : '') +
+        `<h2><span data-lang="en">${esc(d.DISPLAYNAME)}</span>` +
+        `<span data-lang="zh">${esc(zh[0] || d.DISPLAYNAME)}</span>${badge}</h2>` +
+        `<p class="desc"><span data-lang="en">${esc(d.DESCRIPTION || '')}</span>` +
+        `<span data-lang="zh">${esc(zh[1] || '')}</span></p>` +
+        `<p class="obj"><span data-lang="en">${esc(d.OBJECTIVE || '')}</span>` +
+        `<span data-lang="zh">${esc(zh[2] || '')}</span></p>` +
         `</a>`;
 }).join('\n');
 
 const index = `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simon Tatham's Puzzles — web edition</title>
+<script src="js/i18n-data.js"></script>
+<script src="js/i18n-boot.js"></script>
 <style>
 :root { color-scheme: light dark; }
 * { box-sizing: border-box; }
@@ -224,6 +252,17 @@ a.card:hover, a.card:focus-visible {
     opacity: 0.75;
 }
 #nonematch { text-align: center; opacity: 0.7; padding: 2rem 1rem; }
+#langtoggle {
+    position: fixed;
+    top: 6px;
+    right: 8px;
+    z-index: 10;
+    font: inherit;
+    font-size: 0.8rem;
+    padding: 0.15em 0.5em;
+}
+html[data-lang="en"] [data-lang="zh"] { display: none; }
+html[data-lang="zh"] [data-lang="en"] { display: none; }
 footer {
     text-align: center;
     padding: 0.5rem 1rem 2.5rem;
@@ -235,30 +274,28 @@ footer {
 </head>
 <body>
 <header>
-<h1>Simon Tatham's Portable Puzzle Collection</h1>
+<h1><span data-lang="en">Simon Tatham's Portable Puzzle Collection</span><span data-lang="zh">Simon Tatham 的移动谜题集</span></h1>
 <p class="sub">
-The web edition: ${gamelist.length} puzzles compiled to WebAssembly with
-Emscripten, ported from
-<a href="https://github.com/chrisboyle/sgtpuzzles">chrisboyle/sgtpuzzles</a>
-(the Android port of Simon Tatham's Puzzles).
+<span data-lang="en">The web edition: ${gamelist.length} puzzles compiled to WebAssembly with Emscripten, ported from <a href="https://github.com/chrisboyle/sgtpuzzles">chrisboyle/sgtpuzzles</a> (the Android port of Simon Tatham's Puzzles).</span>
+<span data-lang="zh">网页版：${gamelist.length} 个谜题，用 Emscripten 编译成 WebAssembly，移植自 <a href="https://github.com/chrisboyle/sgtpuzzles">chrisboyle/sgtpuzzles</a>（Simon Tatham 谜题的 Android 移植）。</span>
 </p>
 <p class="links">
-<a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/">Simon's original site</a>
+<a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"><span data-lang="en">Simon's original site</span><span data-lang="zh">Simon 的原站</span></a>
 &nbsp;·&nbsp;
-<a href="https://github.com/YuanHao97/sgtpuzzles-web">This port on GitHub</a>
+<a href="https://github.com/YuanHao97/sgtpuzzles-web"><span data-lang="en">This port on GitHub</span><span data-lang="zh">GitHub 上的移植</span></a>
 </p>
-<input id="search" type="search" placeholder="Filter puzzles…" autocomplete="off"
-       aria-label="Filter puzzles">
+<input id="search" type="search" placeholder="Filter puzzles…"
+       data-ph-en="Filter puzzles…" data-ph-zh="筛选谜题…"
+       autocomplete="off" aria-label="Filter puzzles">
 </header>
+<button type="button" id="langtoggle">中文</button>
 <main id="grid">
 ${cards}
 </main>
-<p id="nonematch" hidden>No puzzles match that filter.</p>
+<p id="nonematch" hidden><span data-lang="en">No puzzles match that filter.</span><span data-lang="zh">没有符合筛选的谜题。</span></p>
 <footer>
-Puzzles by Simon Tatham. Web front end derived from the Emscripten support in
-the Puzzles source tree; touch support (drag, and long-press for right-click)
-added for this port.<br>
-Runs entirely offline in your browser — no accounts, no tracking, no server-side anything.
+<span data-lang="en">Puzzles by Simon Tatham. Web front end derived from the Emscripten support in the Puzzles source tree; touch support (drag, and long-press for right-click) added for this port.<br>Runs entirely offline in your browser — no accounts, no tracking, no server-side anything.</span>
+<span data-lang="zh">谜题出自 Simon Tatham。网页前端基于谜题源码树中的 Emscripten 支持；触控支持（拖动、长按相当于右键）为此移植新增。<br>完全在浏览器里离线运行——没有账号、没有跟踪、没有任何服务端。</span>
 </footer>
 <script>
 (function () {

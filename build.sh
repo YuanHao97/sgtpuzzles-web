@@ -20,11 +20,15 @@ if [ -z "${EMSDK:-}" ]; then
     echo "build.sh: EMSDK is not set and ~/emsdk/emsdk_env.sh was not found." >&2
     exit 1
 fi
+if ! command -v emcmake >/dev/null 2>&1 && [ -x "$EMSDK/upstream/emscripten/emcmake" ]; then
+    PATH="$EMSDK/upstream/emscripten:$PATH"
+    export PATH
+fi
 
 # Configure, unless already configured (subsequent builds are incremental).
 if [ ! -f build/build.ninja ]; then
-    cmake -G Ninja -B build \
-        -DCMAKE_TOOLCHAIN_FILE="$EMSDK/upstream/emscripten/cmake/Platforms/Emscripten.cmake" \
+    # emcmake fills in the Emscripten toolchain file and compilers.
+    emcmake cmake -G Ninja -B build \
         -DCMAKE_BUILD_TYPE=MinSizeRel \
         -DPUZZLES_ENABLE_UNFINISHED=group \
         -DMIN_FIREFOX_VERSION=79 -DMIN_CHROME_VERSION=85 \

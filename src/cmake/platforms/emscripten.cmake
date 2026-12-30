@@ -53,6 +53,9 @@ set(emcc_export_list
   _restore_puzzle_size
   # Callback when device pixel ratio changes
   _rescale_puzzle
+  # Language switching (i18n)
+  _i18n_set_lang
+  _i18n_get_lang
   # Callback for loading user preferences
   _prefs_load_callback
   # Functions for allocating and freeing C memory

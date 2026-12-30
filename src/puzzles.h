@@ -258,12 +258,23 @@ void deactivate_timer(frontend *fe);
 void activate_timer(frontend *fe);
 void get_random_seed(void **randseed, int *randseedsize);
 char *get_text(const char *text);
+
+/* i18n on non-Android platforms: see i18n.c. The frontend switches
+ * language at runtime; the Chinese table is generated from
+ * src/po/zh.tsv by tools/po2c.js. */
+struct i18n_entry { const char *id, *zh; };
+extern const struct i18n_entry i18n_zh_table[];
+extern const int i18n_zh_table_len;
+const char *i18n_gettext(const char *s);
+void i18n_set_language(int lang);
+int i18n_get_language(void);
 #ifdef ANDROID
 /* TODO reinstate get_text(x) when occasional crash diagnosed... */
 #define _(x) (x)
 #else
-/* No i18n on other platforms yet */
-#define _(x) (x)
+/* Runtime-selectable translations: English by default, Chinese when
+ * the frontend has called i18n_set_language(1). */
+#define _(x) i18n_gettext(x)
 #endif
 
 /*

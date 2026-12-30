@@ -857,6 +857,21 @@ void free_text_format(char *buffer)
     sfree(buffer);
 }
 
+/* Language switching from JavaScript: select the translation table and
+ * redraw, so that text already on screen (the status bar, banners
+ * drawn on the canvas) comes back in the new language. */
+void i18n_set_lang(int lang)
+{
+    i18n_set_language(lang);
+    if (me)
+        midend_force_redraw(me);
+}
+
+int i18n_get_lang(void)
+{
+    return i18n_get_language();
+}
+
 /* ----------------------------------------------------------------------
  * Called from JS to prepare a save-game file, and free one after it's
  * been used.
