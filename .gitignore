@@ -1,0 +1,4 @@
+build/
+build-gamedesc/
+node_modules/
+*.mem

@@ -1,0 +1,13 @@
+{
+  "name": "sgtpuzzles-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web edition of Simon Tatham's Portable Puzzle Collection (Emscripten port of chrisboyle/sgtpuzzles)",
+  "scripts": {
+    "build": "./build.sh",
+    "smoketest": "node tools/smoketest.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^26.3.0"
+  }
+}

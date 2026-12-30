@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon Tatham's Puzzles — web edition</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    margin: 0;
+    background: #f6f6f8;
+    color: #1c1d21;
+}
+@media (prefers-color-scheme: dark) {
+    body { background: #15171c; color: #e7e9ee; }
+    a.card { background: rgba(255,255,255,0.04); }
+}
+header { text-align: center; padding: 2.2rem 1rem 0.6rem; }
+h1 { font-size: 1.5rem; margin: 0 0 0.4rem; }
+.sub { margin: 0.2rem auto; max-width: 46rem; opacity: 0.8; font-size: 0.95rem; }
+.links { margin: 0.5rem 0 0; font-size: 0.9rem; }
+a { color: #2b6cb0; }
+@media (prefers-color-scheme: dark) { a { color: #8ab4f8; } }
+#search {
+    display: block;
+    margin: 1.1rem auto 0.4rem;
+    width: min(24rem, 86vw);
+    padding: 0.5rem 0.8rem;
+    font: inherit;
+    border: 1px solid rgba(128,128,128,0.45);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+}
+main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.8rem 1rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 0.75rem;
+}
+a.card {
+    display: block;
+    padding: 0.85rem 1rem 0.95rem;
+    border: 1px solid rgba(128,128,128,0.35);
+    border-radius: 10px;
+    background: rgba(128,128,128,0.06);
+    text-decoration: none;
+    color: inherit;
+}
+a.card:hover, a.card:focus-visible {
+    border-color: currentColor;
+    background: rgba(128,128,128,0.12);
+}
+.card h2 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.card .desc { margin: 0 0 0.3rem; font-size: 0.85rem; opacity: 0.9; }
+.card .obj { margin: 0; font-size: 0.8rem; opacity: 0.68; line-height: 1.35; }
+.badge {
+    font-size: 0.65rem;
+    font-weight: normal;
+    vertical-align: middle;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    padding: 0.05rem 0.45rem;
+    opacity: 0.75;
+}
+#nonematch { text-align: center; opacity: 0.7; padding: 2rem 1rem; }
+footer {
+    text-align: center;
+    padding: 0.5rem 1rem 2.5rem;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Simon Tatham's Portable Puzzle Collection</h1>
+<p class="sub">
+The web edition: 41 puzzles compiled to WebAssembly with
+Emscripten, ported from
+<a href="https://github.com/chrisboyle/sgtpuzzles">chrisboyle/sgtpuzzles</a>
+(the Android port of Simon Tatham's Puzzles).
+</p>
+<p class="links">
+<a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/">Simon's original site</a>
+&nbsp;·&nbsp;
+<a href="https://github.com/YuanHao97/sgtpuzzles-web">This port on GitHub</a>
+</p>
+<input id="search" type="search" placeholder="Filter puzzles…" autocomplete="off"
+       aria-label="Filter puzzles">
+</header>
+<main id="grid">
+<a class="card" href="blackbox.html" data-search="blackbox black box ball-finding puzzle find the hidden balls in the box by bouncing laser beams off them."><h2>Black Box</h2><p class="desc">Ball-finding puzzle</p><p class="obj">Find the hidden balls in the box by bouncing laser beams off them.</p></a>
+<a class="card" href="bridges.html" data-search="bridges bridges bridge-placing puzzle connect all the islands with a network of bridges."><h2>Bridges</h2><p class="desc">Bridge-placing puzzle</p><p class="obj">Connect all the islands with a network of bridges.</p></a>
+<a class="card" href="cube.html" data-search="cube cube rolling cube puzzle pick up all the blue squares by rolling the cube over them."><h2>Cube</h2><p class="desc">Rolling cube puzzle</p><p class="obj">Pick up all the blue squares by rolling the cube over them.</p></a>
+<a class="card" href="dominosa.html" data-search="dominosa dominosa domino tiling puzzle tile the rectangle with a full set of dominoes."><h2>Dominosa</h2><p class="desc">Domino tiling puzzle</p><p class="obj">Tile the rectangle with a full set of dominoes.</p></a>
+<a class="card" href="fifteen.html" data-search="fifteen fifteen sliding block puzzle slide the tiles around to arrange them into order."><h2>Fifteen</h2><p class="desc">Sliding block puzzle</p><p class="obj">Slide the tiles around to arrange them into order.</p></a>
+<a class="card" href="filling.html" data-search="filling filling polyomino puzzle mark every square with the area of its containing region."><h2>Filling</h2><p class="desc">Polyomino puzzle</p><p class="obj">Mark every square with the area of its containing region.</p></a>
+<a class="card" href="flip.html" data-search="flip flip tile inversion puzzle flip groups of squares to light them all up at once."><h2>Flip</h2><p class="desc">Tile inversion puzzle</p><p class="obj">Flip groups of squares to light them all up at once.</p></a>
+<a class="card" href="flood.html" data-search="flood flood flood-filling puzzle turn the grid the same colour in as few flood fills as possible."><h2>Flood</h2><p class="desc">Flood-filling puzzle</p><p class="obj">Turn the grid the same colour in as few flood fills as possible.</p></a>
+<a class="card" href="galaxies.html" data-search="galaxies galaxies symmetric polyomino puzzle divide the grid into rotationally symmetric regions each centred on a dot."><h2>Galaxies</h2><p class="desc">Symmetric polyomino puzzle</p><p class="obj">Divide the grid into rotationally symmetric regions each centred on a dot.</p></a>
+<a class="card" href="group.html" data-search="group group group theory puzzle complete the unfinished cayley table of a group."><h2>Group <span class="badge">unfinished</span></h2><p class="desc">Group theory puzzle</p><p class="obj">Complete the unfinished Cayley table of a group.</p></a>
+<a class="card" href="guess.html" data-search="guess guess combination-guessing puzzle guess the hidden combination of colours."><h2>Guess</h2><p class="desc">Combination-guessing puzzle</p><p class="obj">Guess the hidden combination of colours.</p></a>
+<a class="card" href="inertia.html" data-search="inertia inertia gem-collecting puzzle collect all the gems without running into any of the mines."><h2>Inertia</h2><p class="desc">Gem-collecting puzzle</p><p class="obj">Collect all the gems without running into any of the mines.</p></a>
+<a class="card" href="keen.html" data-search="keen keen arithmetic latin square puzzle complete the latin square in accordance with the arithmetic clues."><h2>Keen</h2><p class="desc">Arithmetic Latin square puzzle</p><p class="obj">Complete the latin square in accordance with the arithmetic clues.</p></a>
+<a class="card" href="lightup.html" data-search="lightup light up light-bulb placing puzzle place bulbs to light up all the squares."><h2>Light Up</h2><p class="desc">Light-bulb placing puzzle</p><p class="obj">Place bulbs to light up all the squares.</p></a>
+<a class="card" href="loopy.html" data-search="loopy loopy loop-drawing puzzle draw a single closed loop, given clues about number of adjacent edges."><h2>Loopy</h2><p class="desc">Loop-drawing puzzle</p><p class="obj">Draw a single closed loop, given clues about number of adjacent edges.</p></a>
+<a class="card" href="magnets.html" data-search="magnets magnets magnet-placing puzzle place magnets to satisfy the clues and avoid like poles touching."><h2>Magnets</h2><p class="desc">Magnet-placing puzzle</p><p class="obj">Place magnets to satisfy the clues and avoid like poles touching.</p></a>
+<a class="card" href="map.html" data-search="map map map-colouring puzzle colour the map so that adjacent regions are never the same colour."><h2>Map</h2><p class="desc">Map-colouring puzzle</p><p class="obj">Colour the map so that adjacent regions are never the same colour.</p></a>
+<a class="card" href="mines.html" data-search="mines mines mine-finding puzzle find all the mines without treading on any of them."><h2>Mines</h2><p class="desc">Mine-finding puzzle</p><p class="obj">Find all the mines without treading on any of them.</p></a>
+<a class="card" href="mosaic.html" data-search="mosaic mosaic grid-filling puzzle fill in the grid given clues about number of nearby black squares."><h2>Mosaic</h2><p class="desc">Grid-filling puzzle</p><p class="obj">Fill in the grid given clues about number of nearby black squares.</p></a>
+<a class="card" href="net.html" data-search="net net network jigsaw puzzle rotate each tile to reassemble the network."><h2>Net</h2><p class="desc">Network jigsaw puzzle</p><p class="obj">Rotate each tile to reassemble the network.</p></a>
+<a class="card" href="netslide.html" data-search="netslide netslide toroidal sliding network puzzle slide a row at a time to reassemble the network."><h2>Netslide</h2><p class="desc">Toroidal sliding network puzzle</p><p class="obj">Slide a row at a time to reassemble the network.</p></a>
+<a class="card" href="palisade.html" data-search="palisade palisade grid-division puzzle divide the grid into equal-sized areas in accordance with the clues."><h2>Palisade</h2><p class="desc">Grid-division puzzle</p><p class="obj">Divide the grid into equal-sized areas in accordance with the clues.</p></a>
+<a class="card" href="pattern.html" data-search="pattern pattern pattern puzzle fill in the pattern in the grid, given only the lengths of runs of black squares."><h2>Pattern</h2><p class="desc">Pattern puzzle</p><p class="obj">Fill in the pattern in the grid, given only the lengths of runs of black squares.</p></a>
+<a class="card" href="pearl.html" data-search="pearl pearl loop-drawing puzzle draw a single closed loop, given clues about corner and straight squares."><h2>Pearl</h2><p class="desc">Loop-drawing puzzle</p><p class="obj">Draw a single closed loop, given clues about corner and straight squares.</p></a>
+<a class="card" href="pegs.html" data-search="pegs pegs peg solitaire puzzle jump pegs over each other to remove all but one."><h2>Pegs</h2><p class="desc">Peg solitaire puzzle</p><p class="obj">Jump pegs over each other to remove all but one.</p></a>
+<a class="card" href="range.html" data-search="range range visible-distance puzzle place black squares to limit the visible distance from each numbered cell."><h2>Range</h2><p class="desc">Visible-distance puzzle</p><p class="obj">Place black squares to limit the visible distance from each numbered cell.</p></a>
+<a class="card" href="rect.html" data-search="rect rectangles rectangles puzzle divide the grid into rectangles with areas equal to the numbers."><h2>Rectangles</h2><p class="desc">Rectangles puzzle</p><p class="obj">Divide the grid into rectangles with areas equal to the numbers.</p></a>
+<a class="card" href="samegame.html" data-search="samegame same game block-clearing puzzle clear the grid by removing touching groups of the same colour squares."><h2>Same Game</h2><p class="desc">Block-clearing puzzle</p><p class="obj">Clear the grid by removing touching groups of the same colour squares.</p></a>
+<a class="card" href="signpost.html" data-search="signpost signpost square-connecting puzzle connect the squares into a path following the arrows."><h2>Signpost</h2><p class="desc">Square-connecting puzzle</p><p class="obj">Connect the squares into a path following the arrows.</p></a>
+<a class="card" href="singles.html" data-search="singles singles number-removing puzzle black out the right set of duplicate numbers."><h2>Singles</h2><p class="desc">Number-removing puzzle</p><p class="obj">Black out the right set of duplicate numbers.</p></a>
+<a class="card" href="sixteen.html" data-search="sixteen sixteen toroidal sliding block puzzle slide a row at a time to arrange the tiles into order."><h2>Sixteen</h2><p class="desc">Toroidal sliding block puzzle</p><p class="obj">Slide a row at a time to arrange the tiles into order.</p></a>
+<a class="card" href="slant.html" data-search="slant slant maze-drawing puzzle draw a maze of slanting lines that matches the clues."><h2>Slant</h2><p class="desc">Maze-drawing puzzle</p><p class="obj">Draw a maze of slanting lines that matches the clues.</p></a>
+<a class="card" href="solo.html" data-search="solo solo number placement puzzle fill in the grid so that each row, column and square block contains one of every digit."><h2>Solo</h2><p class="desc">Number placement puzzle</p><p class="obj">Fill in the grid so that each row, column and square block contains one of every digit.</p></a>
+<a class="card" href="tents.html" data-search="tents tents tent-placing puzzle place a tent next to each tree."><h2>Tents</h2><p class="desc">Tent-placing puzzle</p><p class="obj">Place a tent next to each tree.</p></a>
+<a class="card" href="towers.html" data-search="towers towers tower-placing latin square puzzle complete the latin square of towers in accordance with the clues."><h2>Towers</h2><p class="desc">Tower-placing Latin square puzzle</p><p class="obj">Complete the latin square of towers in accordance with the clues.</p></a>
+<a class="card" href="tracks.html" data-search="tracks train tracks path-finding railway track puzzle fill in the railway track according to the clues."><h2>Train Tracks</h2><p class="desc">Path-finding railway track puzzle</p><p class="obj">Fill in the railway track according to the clues.</p></a>
+<a class="card" href="twiddle.html" data-search="twiddle twiddle rotational sliding block puzzle rotate the tiles around themselves to arrange them into order."><h2>Twiddle</h2><p class="desc">Rotational sliding block puzzle</p><p class="obj">Rotate the tiles around themselves to arrange them into order.</p></a>
+<a class="card" href="undead.html" data-search="undead undead monster-placing puzzle place ghosts, vampires and zombies so that the right numbers of them can be seen in mirrors."><h2>Undead</h2><p class="desc">Monster-placing puzzle</p><p class="obj">Place ghosts, vampires and zombies so that the right numbers of them can be seen in mirrors.</p></a>
+<a class="card" href="unequal.html" data-search="unequal unequal latin square puzzle complete the latin square in accordance with the &gt; signs."><h2>Unequal</h2><p class="desc">Latin square puzzle</p><p class="obj">Complete the latin square in accordance with the &gt; signs.</p></a>
+<a class="card" href="unruly.html" data-search="unruly unruly black and white grid puzzle fill in the black and white grid to avoid runs of three."><h2>Unruly</h2><p class="desc">Black and white grid puzzle</p><p class="obj">Fill in the black and white grid to avoid runs of three.</p></a>
+<a class="card" href="untangle.html" data-search="untangle untangle planar graph layout puzzle reposition the points so that the lines do not cross."><h2>Untangle</h2><p class="desc">Planar graph layout puzzle</p><p class="obj">Reposition the points so that the lines do not cross.</p></a>
+</main>
+<p id="nonematch" hidden>No puzzles match that filter.</p>
+<footer>
+Puzzles by Simon Tatham. Web front end derived from the Emscripten support in
+the Puzzles source tree; touch support (drag, and long-press for right-click)
+added for this port.<br>
+Runs entirely offline in your browser — no accounts, no tracking, no server-side anything.
+</footer>
+<script>
+(function () {
+    var search = document.getElementById('search');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('a.card'));
+    var nonematch = document.getElementById('nonematch');
+    function apply() {
+        var q = search.value.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+            var hit = !q || card.getAttribute('data-search').indexOf(q) !== -1;
+            card.style.display = hit ? '' : 'none';
+            if (hit) shown++;
+        });
+        nonematch.hidden = shown !== 0;
+    }
+    search.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
